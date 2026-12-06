@@ -1,8 +1,8 @@
 {
     "manifest_version": 2,
     "name": "YouTube TV Spoofer",
-    "version": "1.2.1",
-    "description": "Unlocks the YouTube TV (Leanback) interface at youtube.com/tv on desktop by presenting a Nintendo Switch user agent.",
+    "version": "1.3.0",
+    "description": "Unlocks the YouTube TV (Leanback) interface at youtube.com/tv on desktop by posing as a Nintendo Switch, with up to 4K 60fps.",
     "homepage_url": "https://github.com/Aglomation/youtube-tv-spoofer",
     "author": "Vera",
     "browser_specific_settings": {
@@ -30,6 +30,17 @@
         ],
         "persistent": false
     },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://www.youtube.com/tv*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start"
+        }
+    ],
     "browser_action": {
         "default_title": "Open YouTube TV",
         "default_icon": {

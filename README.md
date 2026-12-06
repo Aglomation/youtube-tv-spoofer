@@ -9,6 +9,10 @@ so the extension pretends to be a Nintendo Switch, but only for youtube.com/tv.
 ## How it works
 
 - `background.js` rewrites the `User-Agent` request header for `youtube.com/tv*` requests.
+- `content.js` unlocks 4K 60fps. The TV app checks what the browser can play with trick questions
+  like `width=99999`, Firefox says yes to everything, and YouTube falls back to 720p30. The script
+  answers like a real 4K TV: up to 3840x2160 at 60fps, HDR only on an HDR screen.
+- Auto quality still follows your window size. Pick 2160p from the quality menu to force it.
 - Clicking the toolbar button jumps to your open youtube.com/tv tab, or opens one if there isn't any.
 - The button shows "ON" on tabs where the spoof is active.
 
@@ -18,7 +22,7 @@ Nothing is collected, stored or sent anywhere. Other sites and tabs are untouche
 
 | Permission | Why |
 | --- | --- |
-| `*://www.youtube.com/tv*` | Only run on the YouTube TV page |
+| `*://www.youtube.com/tv*` | Only run on the YouTube TV page (header change and the 4K script) |
 | `webRequest` + `webRequestBlocking` | Change the User-Agent header before it's sent |
 
 ## Development
