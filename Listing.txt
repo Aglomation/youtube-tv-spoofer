@@ -6,17 +6,20 @@ Bypasses desktop restrictions to unlock the YouTube TV / Leanback interface (you
 
 Google blocks desktop web browsers from loading the YouTube Leanback/TV interface (youtube.com/tv). This extension bypasses that block by spoofing your browser's User-Agent string as a Nintendo Switch whenever you visit the TV URL.
 
-<strong>Features:</strong>
+**Features:**
 + Automatic injection: Only changes your User-Agent on youtube.com/tv.
 + 4K 60fps: Unlocks 1440p and 2160p at up to 60fps. Without it the TV interface tops out at 720p30.
 + Smart quality: Auto quality follows your window size, so a 1080p screen won't waste bandwidth on 4K. You can still pick 2160p from the quality menu anytime.
 + No washed-out colors: HDR streams are only used when your screen supports HDR.
 + Lightweight: Runs pure JavaScript with no external dependencies or tracking.
 
-<strong>Usage:</strong>
+**Usage:**
 Click the toolbar icon or open youtube.com/tv manually.
 
 ===== Release notes (1.3.0) =====
 
-+ Added 4K (2160p) and 1440p playback at up to 60fps. Previously the TV interface was capped at 720p30.
-+ HDR streams are skipped on non-HDR screens so colors don't look washed out.
++ Added 4K (2160p) and 1440p playback at up to 60fps. Before this the TV interface stopped at 720p30.
++ HDR is only used if your screen supports it, so colors don't look washed out on a normal screen.
++ No new permissions.
+
+If youtube.com/tv is already open when the update installs, reload the tab once.
