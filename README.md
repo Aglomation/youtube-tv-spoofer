@@ -71,7 +71,7 @@ pnpm install
 pnpm build
 ```
 
-The zips end up in `web-ext-artifacts/` and the unpacked versions in `dist/`. To install it manually:
+The zips and the unpacked versions both end up in `dist/`. To install it manually:
 
 - **Chrome / Edge:** go to `chrome://extensions` or `edge://extensions`, enable **Developer mode**, click **Load unpacked** and select the `dist/chrome` folder.
 - **Firefox:** go to `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select the Firefox zip. Firefox removes temporary add-ons when it restarts.
@@ -84,7 +84,7 @@ The zips end up in `web-ext-artifacts/` and the unpacked versions in `dist/`. To
 | `firefox/` | Only for Firefox |
 | `chrome/` | Only for Chrome and Edge, including their own name for the extension |
 
-`build.mjs` puts them together in `dist/firefox` and `dist/chrome`.
+`build.mjs` puts them together in `dist/firefox` and `dist/chrome`, and zips both for the stores.
 
 ### Setup
 

@@ -21,7 +21,7 @@ function mergeManifests(browser, outputDir) {
 
 function createZip(browser, outputDir, version) {
     const filename = `youtube-tv-${browser}-${version}.zip`;
-    execSync(`pnpm exec web-ext build --overwrite-dest --source-dir ${outputDir} --filename ${filename}`, { stdio: "inherit" });
+    execSync(`pnpm exec web-ext build --overwrite-dest --source-dir ${outputDir} --artifacts-dir dist --filename ${filename}`, { stdio: "inherit" });
 }
 
 for (const browser of BROWSERS) {
