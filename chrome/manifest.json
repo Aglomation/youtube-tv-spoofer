@@ -1,0 +1,46 @@
+{
+    "name": "TV Mode for YouTube™ - 4K & Phone Casting",
+    "manifest_version": 3,
+    "minimum_chrome_version": "111",
+    "permissions": [
+        "declarativeNetRequestWithHostAccess"
+    ],
+    "host_permissions": [
+        "*://www.youtube.com/tv*"
+    ],
+    "icons": {
+        "48": "icons/icon-addon-48.png",
+        "128": "icons/icon-addon-128.png"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "declarative_net_request": {
+        "rule_resources": [
+            {
+                "id": "user-agent",
+                "enabled": true,
+                "path": "rules.json"
+            }
+        ]
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://www.youtube.com/tv*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start",
+            "world": "MAIN"
+        }
+    ],
+    "action": {
+        "default_title": "Open YouTube TV",
+        "default_icon": {
+            "16": "icons/icon-toolbar-16.png",
+            "32": "icons/icon-toolbar-32.png"
+        }
+    }
+}
