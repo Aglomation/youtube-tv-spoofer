@@ -1,0 +1,14 @@
+{
+    "name": "youtube-tv-spoofer",
+    "private": true,
+    "type": "module",
+    "license": "AGPL-3.0-only",
+    "scripts": {
+        "dev": "node build.mjs && web-ext run --source-dir dist/firefox",
+        "build": "node build.mjs",
+        "lint": "node build.mjs && web-ext lint --source-dir dist/firefox"
+    },
+    "devDependencies": {
+        "web-ext": "^10.10.0"
+    }
+}

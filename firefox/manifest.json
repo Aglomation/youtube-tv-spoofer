@@ -1,0 +1,47 @@
+{
+    "manifest_version": 2,
+    "author": "Vera",
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "{6394d080-feb5-4033-97d4-60bdcd7d792b}",
+            "data_collection_permissions": {
+                "required": [
+                    "none"
+                ]
+            }
+        }
+    },
+    "permissions": [
+        "webRequest",
+        "webRequestBlocking",
+        "*://www.youtube.com/tv*"
+    ],
+    "icons": {
+        "48": "icons/icon-addon.svg",
+        "96": "icons/icon-addon.svg"
+    },
+    "background": {
+        "scripts": [
+            "background.js"
+        ],
+        "persistent": false
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://www.youtube.com/tv*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start"
+        }
+    ],
+    "browser_action": {
+        "default_title": "Open YouTube TV",
+        "default_icon": {
+            "48": "icons/icon-toolbar.svg",
+            "96": "icons/icon-toolbar.svg"
+        }
+    }
+}
