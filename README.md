@@ -1,6 +1,6 @@
 # <img src="firefox/icons/icon-addon.svg" alt="" height="64" align="center"> YouTube TV on PC
 
-Smart TV mode for YouTube in Firefox, Chrome and Edge, with 4K 60fps and casting from your phone.
+Cast YouTube from your phone to your PC. Smart TV mode for YouTube in Firefox, Chrome and Edge, with up to 4K at 60fps.
 
 [![Mozilla Add-on Version](https://img.shields.io/amo/v/youtube-tv-spoofer?label=version)](https://addons.mozilla.org/firefox/addon/youtube-tv-spoofer/)
 [![Mozilla Add-on Users](https://img.shields.io/amo/users/youtube-tv-spoofer?color=yellow)](https://addons.mozilla.org/firefox/addon/youtube-tv-spoofer/)
@@ -9,12 +9,12 @@ Smart TV mode for YouTube in Firefox, Chrome and Edge, with 4K 60fps and casting
 [![GitHub Repo stars](https://img.shields.io/github/stars/Aglomation/youtube-tv-spoofer?style=flat)](https://github.com/Aglomation/youtube-tv-spoofer/stargazers)
 
 > [!NOTE]
-> Formerly called YouTube TV Spoofer. This extension is not associated with or endorsed by YouTube or Google.
-> It opens the TV version of regular YouTube, not the paid YouTube TV subscription.
+> This extension was formerly called YouTube TV Spoofer. It is not associated with or endorsed by YouTube or Google.
+> It opens the TV version of regular YouTube, which is different from the paid YouTube TV subscription.
 
 ## 🚀 Installation
 
-Install from your browser's extension store:
+Install it from your browser's extension store:
 
 - **[Firefox Add-Ons](https://addons.mozilla.org/firefox/addon/youtube-tv-spoofer/)**
 - **Chrome Web Store** (coming soon)
@@ -22,40 +22,40 @@ Install from your browser's extension store:
 
 Then click the toolbar button or open [youtube.com/tv](https://www.youtube.com/tv).
 
-Prefer to build from source? See [🔒 Building from source](#-building-from-source) below.
+Do you prefer to build it yourself? See [🔒 Building from source](#-building-from-source) below.
 
 ## ✨ Features
 
 <table>
 <tr>
 <td width="50%"><img src=".github/assets/interface.png" alt="YouTube's TV home screen in a desktop browser"></td>
-<td width="50%"><h3>The TV interface, on your PC</h3>YouTube blocks desktop browsers from youtube.com/tv. This unlocks it, so you get the same big-screen interface as on a smart TV or console. Works great from the couch with just a keyboard.</td>
+<td width="50%"><h3>The TV interface on your PC</h3>YouTube blocks desktop browsers from youtube.com/tv. This extension unlocks it, so you get the same big-screen interface as on a smart TV or console. It works great from the couch with just a keyboard.</td>
 </tr>
 <tr>
-<td width="50%"><h3>Up to 4K at 60fps</h3>Without the extension's 4K fix, the TV interface tops out at 720p30. Auto quality follows your window size, and you can pick 2160p yourself from the quality menu. HDR is only used on HDR screens, so colors don't look washed out.</td>
+<td width="50%"><h3>Up to 4K at 60fps</h3>Without the 4K fix, the TV interface tops out at 720p30. Auto quality follows your window size, but you can pick 2160p yourself in the quality menu. HDR is only used on HDR screens, which keeps colors from looking washed out.</td>
 <td width="50%"><img src=".github/assets/quality.png" alt="Quality menu with options up to 2160p60"></td>
 </tr>
 <tr>
 <td width="50%"><img src=".github/assets/cast.png" alt="Link with TV code screen in the TV settings"></td>
-<td width="50%"><h3>Cast from your phone</h3>Open <b>Settings &gt; Link with TV code</b> on youtube.com/tv. In the YouTube app on your phone, tap the cast icon, choose <b>Link with TV code</b> and enter the code.</td>
+<td width="50%"><h3>Cast from your phone to your PC</h3>On your PC, open <b>Settings &gt; Link with TV code</b> in YouTube TV. Then tap the cast icon in the YouTube app on your phone, choose <b>Link with TV code</b> and enter the code.</td>
 </tr>
 </table>
 
 ## 🧠 How it works
 
-- **The spoof** changes the `User-Agent` header to a Nintendo Switch, only for `youtube.com/tv*` requests. Firefox does it in `firefox/background.js`, Chrome and Edge do it with `chrome/rules.json`.
+- **The spoof** changes the `User-Agent` header to a Nintendo Switch, but only for `youtube.com/tv*` requests. Firefox does this in `firefox/background.js`, while Chrome and Edge use `chrome/rules.json`.
 - **The 4K fix** is in `shared/content.js`. The TV app checks what the browser can play with trick questions like `width=99999`. Browsers say yes to everything, so YouTube falls back to 720p30. The script answers like a real 4K TV instead.
-- **The toolbar button** jumps to your open TV tab or opens a new one, and shows "ON" while the spoof is active.
+- **The toolbar button** jumps to your open TV tab or opens a new one. It shows "ON" while the spoof is active.
 
 ## 🛡️ Privacy and permissions
 
-Nothing is collected, stored or sent anywhere. Other sites and tabs are untouched.
+The extension doesn't collect, store or send anything. Other sites and tabs are left alone.
 
 | Permission | Why |
 | --- | --- |
 | `*://www.youtube.com/tv*` | Only run on the YouTube TV page (header change and the 4K script) |
 | `webRequest` + `webRequestBlocking` (Firefox) | Change the `User-Agent` header before it's sent |
-| `declarativeNetRequestWithHostAccess` (Chrome and Edge) | Same thing, the way Chrome wants it done |
+| `declarativeNetRequestWithHostAccess` (Chrome and Edge) | The same thing, the way Chrome wants it done |
 
 ## 🔒 Building from source
 
@@ -84,7 +84,7 @@ The zips and the unpacked versions both end up in `dist/`. To install it manuall
 | `firefox/` | Only for Firefox |
 | `chrome/` | Only for Chrome and Edge, including their own name for the extension |
 
-`build.mjs` puts them together in `dist/firefox` and `dist/chrome`, and zips both for the stores.
+`build.mjs` puts them together in `dist/firefox` and `dist/chrome`, then zips them for the stores.
 
 ### Setup
 
