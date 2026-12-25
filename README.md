@@ -17,7 +17,7 @@ Cast YouTube from your phone to your PC. Smart TV mode for YouTube in Firefox, C
 Install it from your browser's extension store:
 
 - **[Firefox Add-Ons](https://addons.mozilla.org/firefox/addon/youtube-tv-spoofer/)**
-- **Chrome Web Store** (coming soon)
+- **[Chrome Web Store](https://chromewebstore.google.com/detail/jhpabcgbogdmgmohcddjpeobnghfnkca)**
 - **Edge Add-Ons** (coming soon)
 
 Then click the toolbar button or open [youtube.com/tv](https://www.youtube.com/tv).
